@@ -1,0 +1,191 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+/* ─── Design Tokens ─────────────────────────────────────────── */
+:root {
+  /* Paper/Ink palette – light */
+  --bg:         #FAF9F6;
+  --bg-subtle:  #F2EFE9;
+  --surface:    #FFFFFF;
+  --surface-2:  #F7F5F0;
+  --border:     #E4E0D8;
+  --border-strong: #C8C2B6;
+
+  --ink:        #1A1630;
+  --ink-2:      #3D3861;
+  --ink-muted:  #6E6A85;
+  --ink-faint:  #9E9AB5;
+
+  --accent:     #5B4FE8;   /* deep violet */
+  --accent-2:   #8B7FF5;
+  --accent-glow: rgba(91, 79, 232, 0.18);
+
+  --gold:       #D97706;
+  --gold-light: #FBF3E3;
+
+  /* Spaced repetition colors */
+  --again:      #EF4444;
+  --hard:       #F97316;
+  --good:       #3B82F6;
+  --easy:       #22C55E;
+
+  --radius:     0.75rem;
+  --radius-lg:  1.25rem;
+  --radius-xl:  1.75rem;
+}
+
+.dark {
+  --bg:         #0C0B14;
+  --bg-subtle:  #11101C;
+  --surface:    #161525;
+  --surface-2:  #1E1D30;
+  --border:     #2A2840;
+  --border-strong: #3D3A58;
+
+  --ink:        #EAE8FF;
+  --ink-2:      #C5C2E8;
+  --ink-muted:  #8E8AAD;
+  --ink-faint:  #5E5A7A;
+
+  --accent:     #7C6EFF;
+  --accent-2:   #A598FF;
+  --accent-glow: rgba(124, 110, 255, 0.22);
+
+  --gold:       #FBB040;
+  --gold-light: #1E1A0E;
+}
+
+/* ─── Base ───────────────────────────────────────────────────── */
+* {
+  box-sizing: border-box;
+}
+
+html {
+  font-family: var(--font-sans), system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+body {
+  background-color: var(--bg);
+  color: var(--ink);
+  min-height: 100svh;
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+/* Vietnamese + Unicode support */
+* {
+  unicode-bidi: isolate;
+}
+
+/* ─── Scrollbar ──────────────────────────────────────────────── */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: var(--border-strong);
+  border-radius: 9999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--ink-faint);
+}
+
+/* ─── 3D Card Flip ────────────────────────────────────────────── */
+.card-scene {
+  perspective: 1200px;
+}
+.card-flipper {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  transform-style: preserve-3d;
+  transition: transform 0.6s cubic-bezier(0.4, 0.2, 0.2, 1);
+}
+.card-flipper.is-flipped {
+  transform: rotateY(180deg);
+}
+.card-face {
+  position: absolute;
+  inset: 0;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+.card-face-back {
+  transform: rotateY(180deg);
+}
+
+/* ─── Prose (Vietnamese text support) ───────────────────────── */
+.card-text {
+  font-feature-settings: "kern" 1, "liga" 1;
+  word-break: break-word;
+  overflow-wrap: break-word;
+  hyphens: none;            /* don't hyphenate Vietnamese */
+  line-height: 1.65;
+}
+
+/* ─── Focus ring ─────────────────────────────────────────────── */
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+/* ─── Selection ──────────────────────────────────────────────── */
+::selection {
+  background: var(--accent-glow);
+  color: var(--accent);
+}
+
+/* ─── Utility ────────────────────────────────────────────────── */
+.glass {
+  background: rgba(255,255,255,0.06);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255,255,255,0.1);
+}
+.dark .glass {
+  background: rgba(0,0,0,0.25);
+  border-color: rgba(255,255,255,0.06);
+}
+
+/* Progress bar */
+.progress-bar {
+  height: 3px;
+  background: var(--border);
+  border-radius: 9999px;
+  overflow: hidden;
+}
+.progress-fill {
+  height: 100%;
+  background: var(--accent);
+  border-radius: 9999px;
+  transition: width 0.4s ease;
+}
+
+/* Drag and drop state */
+.drop-zone-active {
+  border-color: var(--accent) !important;
+  background: var(--accent-glow) !important;
+}
+
+/* Table row hover */
+.data-table tr:hover td {
+  background: var(--bg-subtle);
+}
+
+@theme inline {
+  --color-background: var(--bg);
+  --color-foreground: var(--ink);
+  --font-sans: var(--font-dm-sans);
+  --font-serif: var(--font-dm-serif);
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: var(--radius);
+  --radius-lg: var(--radius-lg);
+  --radius-xl: var(--radius-xl);
+}
